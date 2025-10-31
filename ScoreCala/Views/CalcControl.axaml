@@ -1,0 +1,83 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:ScoreCala.ViewModels"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="ScoreCala.Views.CalcControl"
+             x:DataType="vm:CalcViewModel">
+    
+    <UserControl.Styles>
+        <Style Selector="Grid > TextBlock">
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="Margin" Value="10, 0"/>
+        </Style>
+        
+        <Style Selector="Grid > CheckBox, Grid > NumericUpDown, Grid > ComboBox">
+            <Setter Property="Margin" Value="10, 0"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="Grid.HorizontalAlignment" Value="Left"></Setter>
+        </Style>
+        
+        <Style Selector="Grid > NumericUpDown">
+            <Setter Property="Width" Value="200"></Setter>
+        </Style>
+        
+        <Style Selector="Button.calculate:disabled">
+            <Setter Property="Background" Value="LightGray"/>
+            <Setter Property="Foreground" Value="DarkGray"/>
+            <Setter Property="Opacity" Value="0.7"/>
+        </Style>
+    
+        <Style Selector="Button.calculate:not(:disabled)">
+            <Setter Property="Background" Value="#4CAF50"/>
+            <Setter Property="Foreground" Value="White"/>
+        </Style>
+    </UserControl.Styles>
+    
+    <Design.DataContext>
+        <vm:CalcViewModel/>
+    </Design.DataContext>
+
+    
+    <Grid ColumnDefinitions="Auto, *"  RowDefinitions="*, *, *, *, *, *, *" Margin="10">
+        
+        <TextBlock Grid.Row="0" Grid.Column="0" Text="全歼敌人"/>
+        <CheckBox Grid.Row="0" Grid.Column="1" IsChecked="{Binding Enemy}"/>
+        
+        <TextBlock Grid.Row="1" Grid.Column="0" Text="神器"/>
+        <CheckBox Grid.Row="1" Grid.Column="1" IsChecked="{Binding Artifact}"/>
+        
+        <TextBlock Grid.Row="2" Grid.Column="0" Text="城镇数量"/>
+        <NumericUpDown Grid.Row="2" Grid.Column="1" 
+                       Minimum="1" Maximum="999" 
+                       FormatString="F0" Increment="1" 
+                       Watermark="请输入城镇数量"
+                       Value="{Binding Towns}"/>
+        
+        <TextBlock Grid.Row="3" Grid.Column="0" Text="通关天数"/>
+        <NumericUpDown Grid.Row="3" Grid.Column="1" 
+                       Minimum="1" Maximum="999" 
+                       FormatString="F0" Increment="1" 
+                       Watermark="请输入通关天数"
+                       Value="{Binding Days}"/>
+        
+        <TextBlock Grid.Row="4" Grid.Column="0" Text="游戏难度"/>
+        <ComboBox Grid.Row="4" Grid.Column="1" ItemsSource="{Binding DifficultyOptions}"
+                  DisplayMemberBinding="{Binding DisplayName}"
+                  SelectedValueBinding="{Binding Value}"
+                  SelectedValue="{Binding Difficulty}">
+        </ComboBox>
+        
+        
+        <Button Grid.Row="5" Grid.Column="0" Grid.ColumnSpan="2" 
+                Command="{Binding CalculateCommand}" 
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                Classes="calculate"
+                Content="计算得分"/>
+        
+        <TextBlock Grid.Row="6" Grid.Column="0" Text="最终得分"/>
+        <TextBlock Grid.Row="6" Grid.Column="1" Text="{Binding Score}"/>
+    </Grid>
+</UserControl>
